@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ashfall Tactics — a turn-based squad tactics game</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div class="brand">
+      <span class="brand-mark">◆</span>
+      <div>
+        <h1>ASHFALL TACTICS</h1>
+        <p id="mission-name">Ember Company — three missions through the ashlands</p>
+      </div>
+    </div>
+    <div id="turn-banner" class="banner player">YOUR TURN</div>
+    <div class="top-actions">
+      <span id="turn-count" class="chip">Turn 1</span>
+      <span id="seed-label" class="chip" title="Map seed">seed 1</span>
+      <button id="btn-restart" class="btn ghost" title="Restart mission (R)">Restart</button>
+      <button id="btn-help" class="btn ghost" title="How to play (H)">Help</button>
+    </div>
+  </header>
+
+  <main id="stage">
+    <section id="board-wrap">
+      <canvas id="board" width="832" height="640"></canvas>
+      <div id="overlay"></div>
+    </section>
+
+    <aside id="panel">
+      <div id="squad"></div>
+
+      <div id="inspector" class="card">
+        <h2 id="insp-title">Select a unit</h2>
+        <div id="insp-body">
+          <p class="hint">Click one of your four soldiers (or press <b>1–4</b> / <b>Tab</b>).
+          Blue tiles are movement, red rings are targets in range.</p>
+          <ul class="legend">
+            <li><span class="sw forest"></span>Forest — cover (−20% to be hit), slow</li>
+            <li><span class="sw hill"></span>Hill — high ground (+10% hit, +1 range for ranged)</li>
+            <li><span class="sw rock"></span>Rock &amp; water — impassable, blocks shots</li>
+          </ul>
+        </div>
+        <div id="insp-actions"></div>
+      </div>
+
+      <div id="preview" class="card hidden"></div>
+
+      <button id="btn-end" class="btn primary big">End Turn <span class="key">Space</span></button>
+
+      <div id="log" class="card">
+        <h2>Battle log</h2>
+        <ol id="log-list"></ol>
+      </div>
+    </aside>
+  </main>
+
+  <footer id="footbar">
+    <span>Click unit → click blue tile to move → click red-ringed enemy to attack. Each soldier has <b>2 actions</b> per turn.</span>
+    <span class="foot-right">Keys: 1–4 select · Tab cycle · Q ability · Space end turn · R restart · H help</span>
+  </footer>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
